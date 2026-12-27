@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default Light theme styles */
+  --theme-bg: #FAF9F6;
+  --theme-text: #1A1A1A;
+  --theme-text-muted: #575757;
+  --theme-card-bg: #FFFFFF;
+  --theme-border: rgba(197, 160, 89, 0.2);
+  --theme-border-strong: rgba(197, 160, 89, 0.4);
+  --theme-accent: #D4AF37;
+  --theme-accent-hover: #C5A059;
+  --theme-bg-alt: #F3F1EC;
+}
+
+:root.dark-theme {
+  /* Default Dark theme styles - very rich, cosmic temple dark theme */
+  --theme-bg: #121210;
+  --theme-text: #F5F5F3;
+  --theme-text-muted: #A3A39E;
+  --theme-card-bg: #1A1A17;
+  --theme-border: rgba(197, 160, 89, 0.15);
+  --theme-border-strong: rgba(212, 175, 55, 0.35);
+  --theme-accent: #E6C65B;
+  --theme-accent-hover: #D4AF37;
+  --theme-bg-alt: #1D1D19;
+}
+
+@theme {
+  --font-serif: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-text: var(--theme-text);
+  --color-theme-text-muted: var(--theme-text-muted);
+  --color-theme-card: var(--theme-card-bg);
+  --color-theme-border: var(--theme-border);
+  --color-theme-accent: var(--theme-accent);
+  --color-theme-accent-hover: var(--theme-accent-hover);
+  --color-theme-alt: var(--theme-bg-alt);
+}
+
+/* Custom CSS Styles and Utilities */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Override utility layouts based on theme */
+.dark-theme body {
+  background-color: var(--theme-bg) !important;
+  color: var(--theme-text) !important;
+}
+
+/* Map hardcoded layout bg colors to the CSS custom variables */
+.dark-theme .bg-\[\#FAF9F6\] {
+  background-color: var(--theme-bg) !important;
+}
+.dark-theme .bg-\[\#FCFBF9\] {
+  background-color: var(--theme-bg) !important;
+}
+.dark-theme .bg-stone-50 {
+  background-color: var(--theme-bg-alt) !important;
+}
+.dark-theme .bg-stone-150 {
+  background-color: var(--theme-bg-alt) !important;
+}
+.dark-theme .bg-stone-100 {
+  background-color: var(--theme-bg-alt) !important;
+}
+.dark-theme .bg-white {
+  background-color: var(--theme-card-bg) !important;
+}
+
+/* Map hardcoded print and scroll elements */
+@media print {
+  body, html, #root {
+    display: none !important;
+  }
+}
+
+/* Text Selection block */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Direct text color override mapping to variables */
+.text-stone-900, .dark-theme .text-stone-900 {
+  color: var(--theme-text) !important;
+}
+.text-stone-800, .dark-theme .text-stone-800 {
+  color: var(--theme-text) !important;
+}
+.text-[#1A1A1A], .dark-theme .text-\[\#1A1A1A\] {
+  color: var(--theme-text) !important;
+}
+.text-stone-750, .dark-theme .text-stone-750 {
+  color: var(--theme-text) !important;
+}
+.text-stone-700, .dark-theme .text-stone-700 {
+  color: var(--theme-text-muted) !important;
+}
+.text-stone-600, .dark-theme .text-stone-600 {
+  color: var(--theme-text-muted) !important;
+}
+.text-stone-500, .dark-theme .text-stone-500 {
+  color: var(--theme-text-muted) !important;
+}
+
+/* Accent dynamic mappings */
+.text-\[\#C5A059\], .text-\[\#D4AF37\], .text-amber-500 {
+  color: var(--theme-accent) !important;
+}
+.bg-\[\#D4AF37\], .bg-\[\#C5A059\] {
+  background-color: var(--theme-accent) !important;
+}
+.hover\:bg-\[\#D4AF37\]:hover, .hover\:bg-\[\#C5A059\]:hover, .hover\:bg-amber-600:hover {
+  background-color: var(--theme-accent-hover) !important;
+}
+.border-\[\#D4AF37\], .border-\[\#C5A059\] {
+  border-color: var(--theme-accent) !important;
+}
+.border-\[\#C5A059\]\/10, .border-\[\#C5A059\]\/15, .border-\[\#C5A059\]\/20, .border-\[\#C5A059\]\/25, .border-stone-100, .border-stone-200 {
+  border-color: var(--theme-border) !important;
+}
+
+.dark-theme .text-stone-300 {
+  color: var(--theme-text-muted) !important;
+}
+
+.dark-theme .border-stone-300 {
+  border-color: var(--theme-border) !important;
+}
+
+.shadow-\[\#D4AF37\]\/20 {
+  --tw-shadow-color: var(--theme-accent);
+}
+
+/* Custom Scrollbar for Luxury Aesthetics */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--theme-accent-hover);
+}
+
+/* Golden shimmer effect for hover animations */
+.gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: rotate(30deg);
+  transition: none;
+}
+.gold-shimmer:hover::after {
+  left: 120%;
+  transition: all 0.8s ease-in-out;
+}
+
+/* Grid watermark over portfolio pictures */
+.watermark-overlay {
+  position: relative;
+}
+.watermark-overlay::before {
+  content: 'KHIMAJ TEMPLE CONSTRUCTION';
+  position: absolute;
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: rgba(212, 175, 55, 0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10;
+}
+.watermark-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(45deg, rgba(212, 175, 55, 0.03) 25%, transparent 25%), 
+                    linear-gradient(-45deg, rgba(212, 175, 55, 0.03) 25%, transparent 25%);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 9;
+}

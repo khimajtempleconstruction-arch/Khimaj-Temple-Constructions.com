@@ -1,0 +1,6 @@
+{
+  "name": "Khimaj Temple Construction",
+  "description": "Premium full-stack platform for Khimaj Temple Construction, showcasing royal North Indian temple architectural masterpieces, client inquiries manager, and an advanced content administration portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
